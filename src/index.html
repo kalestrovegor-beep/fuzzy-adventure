@@ -4,34 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws: wss:; style-src 'self'; script-src 'self'; media-src 'self' blob:;">
+  <meta name="theme-color" content="#10131c">
   <title>Fuzzy Messenger</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">F</div><div><strong>Fuzzy</strong><span>Messenger · MVP</span></div></div>
-      <div class="sidebar-heading">ПОДКЛЮЧЕНИЕ</div>
-      <label class="field">Ваше имя<input id="name" maxlength="40" placeholder="Например, Алексей" autocomplete="name"></label>
-      <label class="field">Адрес сервера<input id="server" placeholder="wss://ваш-сервис.onrender.com" spellcheck="false"></label>
-      <label class="field">Код комнаты<input id="room" maxlength="64" placeholder="Например, family-42" spellcheck="false"></label>
-      <button id="connect" class="button primary full">Подключиться</button>
-      <button id="disconnect" class="button secondary full" disabled>Отключиться</button>
-      <div class="privacy-note">Комната — это общий код, которым нужно поделиться с собеседником. Не используйте секретные данные: в MVP нет аккаунтов и сквозного шифрования.</div>
-      <div class="sidebar-bottom"><span class="status-dot" id="statusDot"></span><span id="status">Не подключено</span></div>
+      <div class="brand"><div class="brand-mark">f</div><div><strong>fuzzy</strong><span>messenger</span></div><span class="beta-tag">BETA</span></div>
+      <div class="workspace-label">ЛИЧНОЕ ПРОСТРАНСТВО</div>
+      <div class="workspace-card"><div class="workspace-icon">✳</div><div><strong>Мой мессенджер</strong><span>Связь без лишнего</span></div><span class="chevron">⌄</span></div>
+      <div class="nav-title">ОБЩЕНИЕ</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">◉</span><span>Комната</span><span class="nav-count" id="memberCount">0</span></button>
+      <div class="nav-title bot-title">МОИ БОТЫ <button id="openBotDialog" class="icon-button" type="button" title="Создать бота">＋</button></div>
+      <div id="botList" class="bot-list"><div class="empty-bots">Создайте первого бота</div></div>
+      <div class="sidebar-spacer"></div>
+      <div class="connection-card"><div class="connection-top"><span class="status-dot" id="statusDot"></span><span id="status">Не подключено</span></div><label class="mini-label" for="server">СЕРВЕР</label><input id="server" class="dark-input" placeholder="wss://ваш-сервис.onrender.com" spellcheck="false"><label class="mini-label" for="room">КОД КОМНАТЫ</label><input id="room" class="dark-input" maxlength="64" placeholder="например, friends-42" spellcheck="false"><div class="connection-actions"><button id="connect" class="button primary">Подключиться</button><button id="disconnect" class="button icon-action" title="Отключиться" disabled>↗</button></div></div>
+      <div class="profile"><div class="profile-avatar" id="myAvatar">?</div><div class="profile-copy"><input id="name" maxlength="40" placeholder="Ваше имя"><span>Ваш профиль</span></div><select id="myStatus" class="status-select" aria-label="Ваш статус"><option value="online">В сети</option><option value="away">Отошёл</option><option value="busy">Не беспокоить</option></select></div>
     </aside>
     <main class="main-panel">
-      <header class="topbar"><div><div class="eyebrow">ВАШИ РАЗГОВОРЫ</div><h1 id="roomTitle">Добро пожаловать</h1></div><div class="connection-pill"><span class="status-dot" id="headerDot"></span><span id="headerStatus">Офлайн</span></div></header>
-      <section id="welcome" class="welcome-card"><div class="welcome-icon">✦</div><h2>Начните общение</h2><p>Введите имя и одинаковый код комнаты на обоих компьютерах. Затем можно переписываться и звонить.</p><ol><li>Укажите адрес доступного сервера сигналинга.</li><li>Подключитесь к одной комнате с собеседником.</li><li>Отправляйте сообщения или начните аудио-/видеозвонок.</li></ol></section>
+      <header class="topbar"><div class="breadcrumbs"><span>Fuzzy</span><span class="crumb-sep">/</span><span id="roomTitle">Общение</span></div><div class="top-actions"><span class="secure-label"><span class="status-dot" id="headerDot"></span><span id="headerStatus">Офлайн</span></span><button id="shareRoom" class="button ghost" type="button" disabled>⤴ Поделиться комнатой</button></div></header>
+      <section id="welcome" class="welcome-view"><div class="hero-glow"></div><div class="hero-kicker"><span class="sparkle">✦</span> ТВОЁ ПРОСТРАНСТВО ДЛЯ ОБЩЕНИЯ</div><h1>Ближе, чем<br><span>кажется.</span></h1><p class="hero-description">Подключитесь к комнате, чтобы переписываться, звонить и создавать простых ботов-помощников.</p><div class="welcome-steps"><div><span class="step-num">01</span><span>Введите имя и адрес сервера</span></div><div><span class="step-num">02</span><span>Укажите общий код комнаты</span></div><div><span class="step-num">03</span><span>Позовите собеседника</span></div></div><div class="hero-note">Сейчас это тестовая версия: аккаунтов и хранения истории пока нет.</div></section>
       <section id="chatPanel" class="chat-panel" hidden>
-        <div class="peer-bar"><div class="avatar" id="peerAvatar">?</div><div class="peer-copy"><strong id="peerName">Ожидание собеседника</strong><span id="peerHint">Поделитесь кодом комнаты</span></div><div class="call-actions"><button id="audioCall" class="button secondary" title="Позвонить по аудио">☎ Аудио</button><button id="videoCall" class="button primary" title="Начать видеозвонок">▣ Видео</button><button id="hangup" class="button danger" hidden>Завершить</button></div></div>
+        <div class="room-heading"><div class="room-symbol">#</div><div class="room-heading-copy"><div class="room-eyebrow">ОБЩАЯ КОМНАТА</div><h1 id="chatRoomName">Комната</h1></div><div class="room-members"><div id="memberAvatars" class="member-avatars"></div><span id="roomMembersText">Только вы</span></div></div>
+        <div class="chat-toolbar"><div class="toolbar-title">Сообщения <span class="live-pill"><i></i> LIVE</span></div><div class="toolbar-hint">Сообщения видны участникам комнаты</div></div>
         <div id="callArea" class="call-area" hidden><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video><audio id="remoteAudio" autoplay></audio><div id="callLabel" class="call-label">Звонок</div></div>
-        <div id="messages" class="messages" aria-live="polite"></div>
-        <form id="messageForm" class="composer"><input id="messageInput" maxlength="2000" placeholder="Напишите сообщение…" autocomplete="off" disabled><button id="sendButton" class="button primary" type="submit" disabled>Отправить</button></form>
+        <div id="messages" class="messages" aria-live="polite"><div class="date-divider"><span>СЕГОДНЯ</span></div><div class="chat-empty"><div class="empty-mark">✦</div><strong>Здесь начинается разговор</strong><span>Напишите первое сообщение или начните звонок.</span></div></div>
+        <div class="call-actions"><button id="audioCall" class="button call-button" title="Аудиозвонок">☎ <span>Аудио</span></button><button id="videoCall" class="button call-button" title="Видеозвонок">▣ <span>Видео</span></button><button id="hangup" class="button hangup-button" hidden>Завершить звонок</button></div>
+        <form id="messageForm" class="composer"><button type="button" id="emojiButton" class="composer-tool" title="Добавить символ">＋</button><input id="messageInput" maxlength="2000" placeholder="Напишите сообщение…" autocomplete="off" disabled><span class="composer-shortcut">Enter ↵</span><button id="sendButton" class="send-button" type="submit" disabled aria-label="Отправить">↑</button></form>
+        <div class="composer-footnote">Не отправляйте пароли и конфиденциальную информацию</div>
       </section>
-      <footer class="footer">Прототип для личного тестирования · качество связи зависит от сети и сервера</footer>
+      <footer class="app-footer"><span>FUZZY MESSENGER <span class="footer-dot">·</span> COMMUNITY PREVIEW</span><span>Сделано для общения <span class="footer-heart">♥</span></span></footer>
     </main>
   </div>
+  <dialog id="botDialog" class="bot-dialog"><form id="botForm" method="dialog"><div class="dialog-head"><div><div class="dialog-kicker">АВТОМАТИЗАЦИЯ</div><h2>Создать бота</h2></div><button id="closeBotDialog" class="icon-button close-dialog" type="button" aria-label="Закрыть">×</button></div><p class="dialog-description">Бот ответит в комнате, когда сообщение содержит одно из заданных слов. Код и внешние сервисы не нужны.</p><label class="form-label">Имя бота<input id="botName" maxlength="32" placeholder="Например, Помощник" required></label><label class="form-label">Слова-триггеры <span>через запятую</span><input id="botTriggers" maxlength="160" placeholder="привет, помощь, правила" required></label><label class="form-label">Ответ бота<textarea id="botReply" maxlength="500" rows="3" placeholder="Привет! Чем могу помочь?" required></textarea></label><div class="dialog-warning">Боты хранятся только в памяти сервера и исчезнут после его перезапуска.</div><div class="dialog-actions"><button id="cancelBot" class="button ghost" type="button">Отмена</button><button id="saveBot" class="button primary" type="submit">Создать бота</button></div></form></dialog>
   <script src="renderer.js"></script>
 </body>
 </html>
