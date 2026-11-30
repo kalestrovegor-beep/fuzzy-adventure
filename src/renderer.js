@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const saved = (() => { try { return JSON.parse(localStorage.getItem('fuzzy-settings') || '{}'); } catch { return {}; } })();
 $('name').value = saved.name || '';
-$('server').value = saved.server || 'ws://localhost:3000';
+$('server').value = saved.server || '';
 $('room').value = saved.room || '';
 
 let socket = null;
