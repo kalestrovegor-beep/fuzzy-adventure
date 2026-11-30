@@ -1,0 +1,48 @@
+{
+  "name": "fuzzy-adventure-messenger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Прототип настольного мессенджера для Windows на Electron и WebRTC",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --dir",
+    "start:server": "npm --prefix server start"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ru.fuzzyadventure.messenger",
+    "productName": "Fuzzy Messenger",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fuzzy Messenger",
+      "runAfterFinish": true,
+      "language": "Russian"
+    }
+  }
+}

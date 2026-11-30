@@ -1,0 +1,9 @@
+{
+  "name": "fuzzy-messenger-signaling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Минимальный WebSocket-сервер сигналинга для Fuzzy Messenger",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws: wss:; style-src 'self'; script-src 'self'; media-src 'self' blob:;">
+  <title>Fuzzy Messenger</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">F</div><div><strong>Fuzzy</strong><span>Messenger · MVP</span></div></div>
+      <div class="sidebar-heading">ПОДКЛЮЧЕНИЕ</div>
+      <label class="field">Ваше имя<input id="name" maxlength="40" placeholder="Например, Алексей" autocomplete="name"></label>
+      <label class="field">Адрес сервера<input id="server" value="ws://localhost:3000" spellcheck="false"></label>
+      <label class="field">Код комнаты<input id="room" maxlength="64" placeholder="Например, family-42" spellcheck="false"></label>
+      <button id="connect" class="button primary full">Подключиться</button>
+      <button id="disconnect" class="button secondary full" disabled>Отключиться</button>
+      <div class="privacy-note">Комната — это общий код, которым нужно поделиться с собеседником. Не используйте секретные данные: в MVP нет аккаунтов и сквозного шифрования.</div>
+      <div class="sidebar-bottom"><span class="status-dot" id="statusDot"></span><span id="status">Не подключено</span></div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar"><div><div class="eyebrow">ВАШИ РАЗГОВОРЫ</div><h1 id="roomTitle">Добро пожаловать</h1></div><div class="connection-pill"><span class="status-dot" id="headerDot"></span><span id="headerStatus">Офлайн</span></div></header>
+      <section id="welcome" class="welcome-card"><div class="welcome-icon">✦</div><h2>Начните общение</h2><p>Введите имя и одинаковый код комнаты на обоих компьютерах. Затем можно переписываться и звонить.</p><ol><li>Укажите адрес доступного сервера сигналинга.</li><li>Подключитесь к одной комнате с собеседником.</li><li>Отправляйте сообщения или начните аудио-/видеозвонок.</li></ol></section>
+      <section id="chatPanel" class="chat-panel" hidden>
+        <div class="peer-bar"><div class="avatar" id="peerAvatar">?</div><div class="peer-copy"><strong id="peerName">Ожидание собеседника</strong><span id="peerHint">Поделитесь кодом комнаты</span></div><div class="call-actions"><button id="audioCall" class="button secondary" title="Позвонить по аудио">☎ Аудио</button><button id="videoCall" class="button primary" title="Начать видеозвонок">▣ Видео</button><button id="hangup" class="button danger" hidden>Завершить</button></div></div>
+        <div id="callArea" class="call-area" hidden><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video><audio id="remoteAudio" autoplay></audio><div id="callLabel" class="call-label">Звонок</div></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="messageForm" class="composer"><input id="messageInput" maxlength="2000" placeholder="Напишите сообщение…" autocomplete="off" disabled><button id="sendButton" class="button primary" type="submit" disabled>Отправить</button></form>
+      </section>
+      <footer class="footer">Прототип для личного тестирования · качество связи зависит от сети и сервера</footer>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
